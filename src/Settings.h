@@ -2,7 +2,9 @@
 
 namespace FTAP
 {
-	// User options, read from the player's own settings file (see FilePath), which is created
+	// User options, read from the player's own settings file (see FilePath):
+	// Data/SKSE/Plugins/FastTravelArrivalPlanner_User.ini, or the Documents file of versions
+	// 0.0.8 to 0.3.0 until the player moves it. It is created
 	// from Data/SKSE/Plugins/FastTravelArrivalPlanner.ini and survives updates: options a newer
 	// version adds are copied in, options it drops are taken out, and nothing else changes.
 	// Every value has a safe default, so a missing or partial INI is fine.
@@ -34,5 +36,11 @@ namespace FTAP
 		// options the player commented out are kept.
 		static bool                                         SaveToIni(const Settings& a_settings);
 		[[nodiscard]] static std::string                    FilePath();
+		// Whether the player's settings file is the one in Data/SKSE/Plugins.
+		[[nodiscard]] static bool InDataFolder();
+		// Moves the player's settings file from Documents to Data/SKSE/Plugins, renamed to
+		// FastTravelArrivalPlanner_User.ini, then reloads. Returns an empty string on success,
+		// otherwise a short explanation for the player.
+		static std::string MoveToDataFolder();
 	};
 }

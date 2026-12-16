@@ -185,7 +185,7 @@ namespace FTAP::Menu
 				ImGuiMCP::BulletText("%s", line.c_str());
 			}
 			Toggle("Detailed log", "Records every step of each trip, the keys and inputs the panel receives, and details of its "
-				"layout in FastTravelArrivalPlanner.log (next to your settings file). Switch it on when reporting a problem; "
+				"layout in FastTravelArrivalPlanner.log (in Documents\\My Games\\Skyrim Special Edition\\SKSE). Switch it on when reporting a problem; "
 				"off, the log keeps a short summary of each trip.", a_s, &Settings::detailedLog);
 		}
 
@@ -199,6 +199,16 @@ namespace FTAP::Menu
 				ShowMessage("Settings reloaded from your settings file.");
 			}
 			Tooltip("Use this after editing your settings file while the game is running.");
+
+			// Only for settings files from versions 0.0.8 to 0.3.0, which live in Documents.
+			if (!Settings::InDataFolder()) {
+				ImGuiMCP::SameLine();
+				if (ImGuiMCP::Button("Move settings to Data folder")) {
+					const auto problem = Settings::MoveToDataFolder();
+					ShowMessage(problem.empty() ? "Settings moved to Data\\SKSE\\Plugins\\FastTravelArrivalPlanner_User.ini." : problem);
+				}
+				Tooltip("Moves your settings file from Documents to Data\\SKSE\\Plugins and renames it FastTravelArrivalPlanner_User.ini, where most mods keep their settings. Updates still never replace it.");
+			}
 		}
 
 		void __stdcall Render()
